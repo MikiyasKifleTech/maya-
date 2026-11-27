@@ -48,44 +48,7 @@ const MemoriesSection = ({ onNext }: MemoriesSectionProps) => {
         </p>
       </motion.div>
 
-      {/* Instructions for adding real photos */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.2 }}
-        className="mb-8 max-w-3xl mx-auto"
-      >
-        <div className="bg-gradient-to-r from-hello-kitty-light to-white p-6 rounded-2xl border border-hello-kitty-border">
-          <h3 className="text-2xl font-bold text-hello-kitty-text mb-3 font-fredoka flex items-center gap-2">
-            <Star className="text-yellow-500" />
-            How to Add Your Photos
-            <Star className="text-yellow-500" />
-          </h3>
-          <div className="space-y-3 text-hello-kitty-brown font-quicksand">
-            <div className="flex items-start gap-2">
-              <div className="w-6 h-6 bg-hello-kitty-primary rounded-full flex items-center justify-center text-white text-sm mt-0.5">1</div>
-              <p>Folder created at: <code className="bg-pink-100 px-2 py-1 rounded">d:\maya\public\photos\our-memories\</code></p>
-            </div>
-            <div className="flex items-start gap-2">
-              <div className="w-6 h-6 bg-hello-kitty-primary rounded-full flex items-center justify-center text-white text-sm mt-0.5">2</div>
-              <p>Your 7 photos are ready in the folder! 🎉 Update their details below.</p>
-            </div>
-            <div className="flex items-start gap-2">
-              <div className="w-6 h-6 bg-hello-kitty-primary rounded-full flex items-center justify-center text-white text-sm mt-0.5">3</div>
-              <p>Update your photo details in: <code className="bg-pink-100 px-2 py-1 rounded">src/utils/photoUtils.ts</code></p>
-            </div>
-            <div className="flex items-start gap-2">
-              <div className="w-6 h-6 bg-hello-kitty-primary rounded-full flex items-center justify-center text-white text-sm mt-0.5">4</div>
-              <p>Click any photo below to see your images in the new enhanced modal!</p>
-            </div>
-          </div>
-          <div className="mt-4 p-3 bg-yellow-50 rounded-lg border border-yellow-200">
-            <p className="text-sm text-yellow-800 font-quicksand">
-              💡 <strong>Tip:</strong> The photo modal now has navigation arrows, download button, and split layout!
-            </p>
-          </div>
-        </div>
-      </motion.div>
+
 
       {/* Photo Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
