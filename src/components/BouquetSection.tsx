@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Flower2, Heart, Sparkles, Ribbon } from 'lucide-react'
+import { Flower2, Heart, Sparkles } from 'lucide-react'
 
 interface BouquetSectionProps {
   onNext: () => void
@@ -17,132 +17,6 @@ const BouquetSection = ({ onNext }: BouquetSectionProps) => {
     "You complete me in every way"
   ]
 
-  // Create realistic roses with layered petals
-  const createRose = (id: number, color: string, size: number, x: number, y: number, rotation: number) => {
-    const roseColors = {
-      pink: {
-        outer: "#FFB6C1", // Light pink
-        middle: "#FFC0CB", // Pink
-        inner: "#FF69B4", // Hot pink
-        center: "#FFD700"  // Gold/yellow
-      },
-      blush: {
-        outer: "#FFE4E1", // Misty rose
-        middle: "#FFDAB9", // Peach puff
-        inner: "#FFB6C1", // Light pink
-        center: "#FFD700"  // Gold/yellow
-      },
-      white: {
-        outer: "#FFFFFF", // White
-        middle: "#FFF8F8", // Snow white
-        inner: "#FFFAFA", // Floral white
-        center: "#FFE4B5"  // Moccasin (light yellow)
-      }
-    }
-
-    const colors = roseColors[color as keyof typeof roseColors] || roseColors.pink
-    
-    return (
-      <motion.div
-        key={id}
-        initial={{ y: 100, opacity: 0, scale: 0 }}
-        animate={{ y: 0, opacity: 1, scale: 1 }}
-        transition={{ 
-          delay: 0.3 + (id * 0.1), 
-          type: "spring",
-          stiffness: 100,
-          damping: 10
-        }}
-        className="absolute"
-        style={{
-          left: `${x}%`,
-          bottom: `${y}%`,
-          transform: `rotate(${rotation}deg)`,
-          zIndex: id
-        }}
-      >
-        {/* Rose stem */}
-        <div className="relative">
-          {/* Stem */}
-          <div className="w-1 h-32 bg-gradient-to-b from-emerald-500 to-emerald-700 mx-auto"></div>
-          
-          {/* Leaves */}
-          <motion.div
-            animate={{ rotate: [-5, 5, -5] }}
-            transition={{ duration: 3, repeat: Infinity }}
-            className="absolute top-1/3 left-2"
-          >
-            <div className="w-8 h-12 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-full transform -rotate-45"></div>
-            <div className="absolute top-1 left-1 w-6 h-10 bg-gradient-to-br from-emerald-300 to-emerald-500 rounded-full"></div>
-          </motion.div>
-          
-          <motion.div
-            animate={{ rotate: [5, -5, 5] }}
-            transition={{ duration: 3, repeat: Infinity, delay: 1 }}
-            className="absolute top-2/3 right-2"
-          >
-            <div className="w-8 h-12 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-full transform rotate-45"></div>
-            <div className="absolute top-1 right-1 w-6 h-10 bg-gradient-to-br from-emerald-300 to-emerald-500 rounded-full"></div>
-          </motion.div>
-        </div>
-
-        {/* Rose flower - layered petals for realistic 3D effect */}
-        <div className="absolute -top-8 left-1/2 transform -translate-x-1/2">
-          <motion.div
-            animate={{ rotate: [0, 5, 0, -5, 0] }}
-            transition={{ duration: 8, repeat: Infinity }}
-            className="relative"
-            style={{ width: `${size}px`, height: `${size}px` }}
-          >
-            {/* Outer petals layer 1 (largest) */}
-            <div className="absolute inset-0">
-              <div className="absolute top-0 left-0 w-full h-full rounded-full"
-                style={{ backgroundColor: colors.outer, boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}></div>
-            </div>
-            
-            {/* Outer petals layer 2 (medium) */}
-            <div className="absolute inset-2">
-              <div className="absolute top-1 left-1 w-4/5 h-4/5 rounded-full"
-                style={{ backgroundColor: colors.middle, boxShadow: '0 3px 8px rgba(0,0,0,0.08)' }}></div>
-            </div>
-            
-            {/* Inner petals layer */}
-            <div className="absolute inset-4">
-              <div className="absolute top-2 left-2 w-3/5 h-3/5 rounded-full"
-                style={{ backgroundColor: colors.inner, boxShadow: '0 2px 6px rgba(0,0,0,0.06)' }}></div>
-            </div>
-            
-            {/* Center of rose */}
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-              <div className="w-8 h-8 rounded-full"
-                style={{ backgroundColor: colors.center, boxShadow: '0 2px 8px rgba(255,215,0,0.3)' }}></div>
-              <div className="absolute top-1 left-1 w-6 h-6 rounded-full bg-yellow-300"></div>
-            </div>
-            
-            {/* Additional petal details */}
-            <div className="absolute -top-1 left-1/4 w-6 h-8 rounded-full"
-              style={{ backgroundColor: colors.outer, transform: 'rotate(45deg)' }}></div>
-            <div className="absolute -top-1 right-1/4 w-6 h-8 rounded-full"
-              style={{ backgroundColor: colors.outer, transform: 'rotate(-45deg)' }}></div>
-          </motion.div>
-        </div>
-      </motion.div>
-    )
-  }
-
-  // Rose positions for the bouquet (9 roses arranged beautifully)
-  const roses = [
-    { id: 1, color: 'pink', size: 60, x: 40, y: 30, rotation: 0 },     // Center large
-    { id: 2, color: 'blush', size: 55, x: 35, y: 35, rotation: 15 },   // Left middle
-    { id: 3, color: 'white', size: 50, x: 45, y: 35, rotation: -15 },  // Right middle
-    { id: 4, color: 'pink', size: 48, x: 30, y: 40, rotation: 30 },    // Left bottom
-    { id: 5, color: 'blush', size: 52, x: 50, y: 40, rotation: -30 },  // Right bottom
-    { id: 6, color: 'white', size: 45, x: 25, y: 45, rotation: 45 },   // Far left
-    { id: 7, color: 'pink', size: 47, x: 55, y: 45, rotation: -45 },   // Far right
-    { id: 8, color: 'blush', size: 42, x: 40, y: 50, rotation: 60 },   // Bottom center
-    { id: 9, color: 'white', size: 44, x: 35, y: 20, rotation: -20 },  // Top left accent
-  ]
-
   return (
     <div className="max-w-6xl mx-auto">
       {/* Header */}
@@ -155,7 +29,7 @@ const BouquetSection = ({ onNext }: BouquetSectionProps) => {
           BOUQUET FOR YOU
         </h1>
         <p className="text-xl text-hello-kitty-brown font-quicksand">
-          A beautiful bouquet of roses with heartfelt messages
+          A beautiful bouquet of luxurious 3D pink flowers with heartfelt messages
         </p>
       </motion.div>
 
@@ -184,140 +58,124 @@ const BouquetSection = ({ onNext }: BouquetSectionProps) => {
           ))}
         </div>
 
-        {/* Beautiful Rose Bouquet in the center */}
+        {/* Beautiful 3D Flower Bouquet in the center */}
         <div className="relative">
           <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
+            initial={{ scale: 0, rotateY: 180 }}
+            animate={{ scale: 1, rotateY: 0 }}
             transition={{ type: "spring", stiffness: 80, damping: 15 }}
             className="relative"
           >
-            {/* Bouquet wrapper - soft pink wrapping paper */}
-            <div className="relative">
-              {/* Wrapping paper base */}
-              <div className="w-64 h-72 mx-auto bg-gradient-to-b from-pink-50 to-rose-100 rounded-3xl border-2 border-hello-kitty-border shadow-2xl">
-                {/* Wrapping paper pattern - subtle polka dots */}
-                <div className="absolute inset-0 opacity-10">
-                  {[...Array(30)].map((_, i) => (
-                    <div
-                      key={i}
-                      className="absolute w-3 h-3 bg-pink-400 rounded-full"
+            {/* Luxurious 3D Flower Image */}
+            <div className="relative w-96 h-96 mx-auto">
+              {/* Main 3D flower container */}
+              <motion.div
+                animate={{ 
+                  y: [0, -10, 0],
+                  rotate: [0, 5, 0, -5, 0]
+                }}
+                transition={{ 
+                  y: { duration: 4, repeat: Infinity, ease: "easeInOut" },
+                  rotate: { duration: 8, repeat: Infinity, ease: "easeInOut" }
+                }}
+                className="relative w-full h-full"
+              >
+                {/* Flower background with 3D effect */}
+                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-pink-200 via-rose-300 to-pink-400 shadow-2xl">
+                  {/* 3D flower petals effect */}
+                  <div className="absolute inset-8 rounded-2xl bg-gradient-to-tr from-pink-100 to-rose-200 shadow-inner"></div>
+                  <div className="absolute inset-16 rounded-xl bg-gradient-to-br from-rose-100 to-pink-300"></div>
+                  
+                  {/* Flower center with 3D depth */}
+                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full bg-gradient-to-br from-yellow-300 to-yellow-500 shadow-lg">
+                    <div className="absolute inset-4 rounded-full bg-gradient-to-br from-yellow-200 to-yellow-400"></div>
+                    <div className="absolute top-2 left-2 w-4 h-4 rounded-full bg-white/60"></div>
+                    <div className="absolute bottom-2 right-2 w-4 h-4 rounded-full bg-white/60"></div>
+                  </div>
+                  
+                  {/* Floating petal decorations */}
+                  {[...Array(8)].map((_, i) => (
+                    <motion.div
+                      key={`petal-${i}`}
+                      className="absolute"
                       style={{
-                        left: `${(i * 15) % 100}%`,
-                        top: `${(i * 12) % 100}%`
+                        left: `${15 + (i * 10) % 70}%`,
+                        top: `${20 + (i * 8) % 60}%`,
                       }}
-                    ></div>
+                      animate={{
+                        scale: [1, 1.2, 1],
+                        rotate: [0, 45, 0]
+                      }}
+                      transition={{
+                        duration: 3 + i * 0.5,
+                        repeat: Infinity,
+                        delay: i * 0.2
+                      }}
+                    >
+                      <div className="w-16 h-12 bg-gradient-to-br from-pink-300/80 to-rose-400/80 rounded-full transform rotate-45"></div>
+                    </motion.div>
                   ))}
                 </div>
                 
-                {/* Ribbon around bouquet */}
-                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
-                  <div className="relative">
-                    {/* Ribbon bow */}
-                    <div className="flex items-center justify-center">
-                      <div className="w-24 h-16 bg-gradient-to-r from-rose-400 to-pink-500 rounded-full relative">
-                        <div className="absolute top-2 left-2 w-20 h-12 bg-gradient-to-r from-pink-300 to-rose-400 rounded-full"></div>
-                        {/* Ribbon tails */}
-                        <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 w-4 h-16 bg-gradient-to-b from-rose-400 to-pink-500"></div>
-                        <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 w-4 h-16 bg-gradient-to-b from-rose-400 to-pink-500 rotate-12"></div>
-                        <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 w-4 h-16 bg-gradient-to-b from-rose-400 to-pink-500 -rotate-12"></div>
-                      </div>
-                    </div>
-                    
-                    {/* Ribbon icon decoration */}
-                    <div className="absolute -top-2 -right-2">
-                      <Ribbon className="w-8 h-8 text-pink-400" />
+                {/* Glass vase effect */}
+                <div className="absolute -bottom-12 left-1/2 transform -translate-x-1/2 w-40 h-24">
+                  <div className="w-full h-full bg-gradient-to-b from-blue-100/40 to-blue-200/30 rounded-2xl border-2 border-white/30 backdrop-blur-sm">
+                    {/* Water level */}
+                    <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-blue-200/50 to-blue-300/30 rounded-b-2xl">
+                      {/* Water reflection */}
+                      <div className="absolute top-0 left-0 right-0 h-4 bg-gradient-to-b from-white/40 to-transparent"></div>
+                      {/* Water waves */}
+                      <motion.div
+                        animate={{ x: [0, 20, 0] }}
+                        transition={{ duration: 3, repeat: Infinity }}
+                        className="absolute top-2 left-4 w-8 h-2 bg-white/30 rounded-full"
+                      ></motion.div>
+                      <motion.div
+                        animate={{ x: [0, -15, 0] }}
+                        transition={{ duration: 2.5, repeat: Infinity, delay: 0.5 }}
+                        className="absolute top-4 right-6 w-6 h-2 bg-white/30 rounded-full"
+                      ></motion.div>
                     </div>
                   </div>
+                  
+                  {/* Vase stem */}
+                  <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-6 h-8 bg-gradient-to-b from-emerald-600 to-emerald-800 rounded-t-lg"></div>
                 </div>
-                
-                {/* Water in vase */}
-                <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-b from-blue-100/40 to-blue-200/30 rounded-b-3xl">
-                  {/* Water reflection effect */}
-                  <div className="absolute top-0 left-0 right-0 h-4 bg-gradient-to-b from-white/30 to-transparent"></div>
-                </div>
-              </div>
+              </motion.div>
               
-              {/* Create the beautiful rose bouquet */}
-              <div className="absolute inset-0">
-                {roses.map(rose => createRose(rose.id, rose.color, rose.size, rose.x, rose.y, rose.rotation))}
-              </div>
-              
-              {/* Additional decorative flowers and filler */}
-              <div className="absolute inset-0 pointer-events-none">
-                {/* Baby's breath (small white flowers) */}
-                {[...Array(20)].map((_, i) => (
-                  <motion.div
-                    key={`baby-${i}`}
-                    className="absolute"
-                    style={{
-                      left: `${20 + (i * 4) % 60}%`,
-                      bottom: `${20 + (i * 3) % 60}%`,
-                    }}
-                    animate={{ y: [0, -5, 0] }}
-                    transition={{ duration: 2 + i * 0.2, repeat: Infinity }}
-                  >
-                    <div className="w-3 h-3 bg-white rounded-full"></div>
-                    <div className="absolute top-1 left-1 w-1 h-1 bg-white/80 rounded-full"></div>
-                  </motion.div>
-                ))}
-                
-                {/* Small decorative leaves */}
-                {[...Array(15)].map((_, i) => (
-                  <motion.div
-                    key={`leaf-${i}`}
-                    className="absolute"
-                    style={{
-                      left: `${15 + (i * 6) % 70}%`,
-                      bottom: `${15 + (i * 5) % 70}%`,
-                    }}
-                    animate={{ rotate: [0, 10, 0, -10, 0] }}
-                    transition={{ duration: 4 + i * 0.3, repeat: Infinity }}
-                  >
-                    <div className="w-6 h-4 bg-gradient-to-r from-emerald-400 to-emerald-500 rounded-full transform rotate-45"></div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-            
-            {/* Floating petals animation */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden">
-              {[...Array(25)].map((_, i) => (
+              {/* Floating hearts around the flower */}
+              {[...Array(12)].map((_, i) => (
                 <motion.div
-                  key={`petal-${i}`}
+                  key={`heart-${i}`}
                   className="absolute"
                   style={{
-                    left: `${(i * 4) % 100}%`,
-                    top: '-10%'
+                    left: `${(i * 30) % 100}%`,
+                    top: `${(i * 25) % 100}%`,
                   }}
                   animate={{
-                    y: ['0vh', '100vh'],
-                    x: [0, Math.sin(i) * 100],
-                    rotate: [0, 180, 360],
-                    scale: [1, 0.8, 1]
+                    y: [0, -20, 0],
+                    x: [0, Math.sin(i) * 10, 0],
+                    scale: [0.8, 1.2, 0.8],
+                    rotate: [0, 360, 0]
                   }}
                   transition={{
-                    duration: 8 + i,
+                    duration: 3 + i * 0.3,
                     repeat: Infinity,
-                    ease: "linear",
                     delay: i * 0.2
                   }}
                 >
-                  {/* Rose petal shape */}
-                  <div className="w-6 h-8 bg-gradient-to-br from-pink-200/60 to-rose-300/60 rounded-full transform rotate-45"></div>
+                  <Heart size={20} className="text-pink-400 fill-pink-300/50" />
                 </motion.div>
               ))}
-            </div>
-            
-            {/* Sparkles effect */}
-            <div className="absolute inset-0 pointer-events-none">
-              {[...Array(15)].map((_, i) => (
+              
+              {/* Sparkle effects */}
+              {[...Array(20)].map((_, i) => (
                 <motion.div
                   key={`sparkle-${i}`}
                   className="absolute"
                   style={{
-                    left: `${(i * 7) % 100}%`,
-                    top: `${(i * 6) % 100}%`
+                    left: `${(i * 5) % 100}%`,
+                    top: `${(i * 5) % 100}%`,
                   }}
                   animate={{
                     scale: [0, 1, 0],
@@ -325,12 +183,40 @@ const BouquetSection = ({ onNext }: BouquetSectionProps) => {
                     opacity: [0, 1, 0]
                   }}
                   transition={{
-                    duration: 2,
+                    duration: 1.5,
                     repeat: Infinity,
+                    delay: i * 0.1
+                  }}
+                >
+                  <Sparkles size={12} className="text-yellow-300" />
+                </motion.div>
+              ))}
+            </div>
+            
+            {/* Floating rose petals */}
+            <div className="absolute inset-0 pointer-events-none overflow-hidden">
+              {[...Array(15)].map((_, i) => (
+                <motion.div
+                  key={`float-petal-${i}`}
+                  className="absolute"
+                  style={{
+                    left: `${(i * 7) % 100}%`,
+                    top: '-10%'
+                  }}
+                  animate={{
+                    y: ['0vh', '100vh'],
+                    x: [0, Math.sin(i) * 50],
+                    rotate: [0, 180, 360],
+                    scale: [1, 0.8, 1]
+                  }}
+                  transition={{
+                    duration: 6 + i,
+                    repeat: Infinity,
+                    ease: "linear",
                     delay: i * 0.3
                   }}
                 >
-                  <Sparkles size={16} className="text-yellow-300" />
+                  <div className="w-8 h-10 bg-gradient-to-br from-pink-300/70 to-rose-400/70 rounded-full transform rotate-45"></div>
                 </motion.div>
               ))}
             </div>
@@ -342,10 +228,10 @@ const BouquetSection = ({ onNext }: BouquetSectionProps) => {
               <Heart className="w-8 h-8 text-hello-kitty-primary animate-pulse" />
               <div>
                 <p className="text-xl text-hello-kitty-brown font-handwriting">
-                  "Each rose represents a beautiful memory with you"
+                  "This beautiful 3D flower represents the luxury of my love for you"
                 </p>
                 <p className="text-sm text-hello-kitty-text mt-2 font-quicksand">
-                  9 roses for 9 special moments I'll cherish forever
+                  Just like this stunning flower, you make every moment special and luxurious
                 </p>
               </div>
               <Heart className="w-8 h-8 text-hello-kitty-primary animate-pulse" />

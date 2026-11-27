@@ -5,38 +5,81 @@ import { Play, Pause, SkipBack, SkipForward, Volume2, Heart, Music } from 'lucid
 const SongSection = () => {
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
-  const [duration] = useState(180) // 3 minutes in seconds
+  const [duration, setDuration] = useState(180) // 3 minutes in seconds
   const [volume, setVolume] = useState(0.7)
   const audioRef = useRef<HTMLAudioElement>(null)
 
-  // Simulate audio playback
+  // Handle real audio playback
   useEffect(() => {
-    if (isPlaying) {
-      const interval = setInterval(() => {
-        setCurrentTime(prev => {
-          if (prev >= duration) {
-            setIsPlaying(false)
-            return 0
-          }
-          return prev + 1
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.play().catch(error => {
+          console.error("Audio playback failed:", error)
+          setIsPlaying(false)
         })
-      }, 1000)
-      return () => clearInterval(interval)
+      } else {
+        audioRef.current.pause()
+      }
     }
-  }, [isPlaying, duration])
+  }, [isPlaying])
+
+  // Update current time as audio plays
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+
+    const updateTime = () => {
+      setCurrentTime(audio.currentTime)
+      setDuration(audio.duration || 180)
+    }
+
+    const handleEnded = () => {
+      setIsPlaying(false)
+      setCurrentTime(0)
+    }
+
+    const handleLoadedMetadata = () => {
+      setDuration(audio.duration || 180)
+    }
+
+    audio.addEventListener('timeupdate', updateTime)
+    audio.addEventListener('ended', handleEnded)
+    audio.addEventListener('loadedmetadata', handleLoadedMetadata)
+
+    return () => {
+      audio.removeEventListener('timeupdate', updateTime)
+      audio.removeEventListener('ended', handleEnded)
+      audio.removeEventListener('loadedmetadata', handleLoadedMetadata)
+    }
+  }, [])
 
   const togglePlay = () => {
-    setIsPlaying(!isPlaying)
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.pause()
+      } else {
+        audioRef.current.play().catch(error => {
+          console.error("Audio playback failed:", error)
+        })
+      }
+      setIsPlaying(!isPlaying)
+    }
   }
 
   const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = parseInt(e.target.value)
     setCurrentTime(value)
+    if (audioRef.current) {
+      audioRef.current.currentTime = value
+    }
   }
 
   const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = parseFloat(e.target.value)
     setVolume(value)
+    if (audioRef.current) {
+      audioRef.current.volume = value
+    }
   }
 
   const formatTime = (seconds: number) => {
