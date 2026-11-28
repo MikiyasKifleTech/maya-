@@ -15,6 +15,8 @@ const SongSection = () => {
   const [videoCurrentTime, setVideoCurrentTime] = useState(0)
   const [videoDuration, setVideoDuration] = useState(180)
   const [videoVolume, setVideoVolume] = useState(0.7)
+  const [videoError, setVideoError] = useState<string | null>(null)
+  const [videoLoading, setVideoLoading] = useState(true)
   const videoRef = useRef<HTMLVideoElement>(null)
 
   // Audio player functions
@@ -70,6 +72,7 @@ const SongSection = () => {
       video.play().catch(error => {
         console.error("Video playback failed:", error)
         setVideoPlaying(false)
+        setVideoError("Video playback failed. Please check if the video file exists.")
       })
     } else {
       video.pause()
@@ -92,16 +95,37 @@ const SongSection = () => {
 
     const handleVideoLoaded = () => {
       setVideoDuration(video.duration || 180)
+      setVideoLoading(false)
+      setVideoError(null)
+    }
+
+    const handleVideoError = () => {
+      setVideoError("Video failed to load. Please check the file path and format.")
+      setVideoLoading(false)
+    }
+
+    const handleVideoWaiting = () => {
+      setVideoLoading(true)
+    }
+
+    const handleVideoCanPlay = () => {
+      setVideoLoading(false)
     }
 
     video.addEventListener('timeupdate', updateVideoTime)
     video.addEventListener('ended', handleVideoEnded)
     video.addEventListener('loadedmetadata', handleVideoLoaded)
+    video.addEventListener('error', handleVideoError)
+    video.addEventListener('waiting', handleVideoWaiting)
+    video.addEventListener('canplay', handleVideoCanPlay)
 
     return () => {
       video.removeEventListener('timeupdate', updateVideoTime)
       video.removeEventListener('ended', handleVideoEnded)
       video.removeEventListener('loadedmetadata', handleVideoLoaded)
+      video.removeEventListener('error', handleVideoError)
+      video.removeEventListener('waiting', handleVideoWaiting)
+      video.removeEventListener('canplay', handleVideoCanPlay)
     }
   }, [])
 
@@ -185,7 +209,7 @@ const SongSection = () => {
         </p>
       </motion.div>
 
-      <div className="hello-kitty-panel p-8 md:p-12 max-w-4xl mx-auto">
+      <div className="hello-kitty-panel p-8 md:p-12 max-w-5xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           
           {/* Left side - Audio Player */}
@@ -313,89 +337,125 @@ const SongSection = () => {
               
               {/* Video player */}
               <div className="relative">
-                <video
-                  ref={videoRef}
-                  className="w-full rounded-2xl shadow-2xl bg-black"
-                  poster="/music/album-cover.jpg"
-                  onClick={toggleVideoPlay}
-                >
-                  <source src="/music/james-arthur.mp4" type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-                
-                {/* Video play overlay */}
-                {!videoPlaying && (
-                  <div 
-                    className="absolute inset-0 flex items-center justify-center cursor-pointer"
-                    onClick={toggleVideoPlay}
-                  >
-                    <div className="w-20 h-20 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-2xl">
-                      <Play size={40} className="text-hello-kitty-primary" />
+                {/* Video loading state */}
+                {videoLoading && (
+                  <div className="w-full h-64 md:h-80 lg:h-96 rounded-2xl shadow-2xl bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+                    <div className="text-center">
+                      <div className="w-16 h-16 border-4 border-hello-kitty-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+                      <p className="text-white font-quicksand">Loading video...</p>
                     </div>
                   </div>
                 )}
                 
-                {/* Video controls overlay */}
-                <div className="absolute bottom-4 left-4 right-4">
-                  {/* Progress bar */}
-                  <div className="space-y-2">
-                    <div className="relative">
-                      <div className="h-2 bg-white/30 rounded-full overflow-hidden backdrop-blur-sm">
-                        <motion.div
-                          className="h-full bg-gradient-to-r from-hello-kitty-primary to-pink-400"
-                          initial={{ width: '0%' }}
-                          animate={{ width: `${(videoCurrentTime / videoDuration) * 100}%` }}
-                        />
+                {/* Video error state */}
+                {videoError && !videoLoading && (
+                  <div className="w-full h-64 md:h-80 lg:h-96 rounded-2xl shadow-2xl bg-gradient-to-br from-red-50 to-pink-100 border-2 border-red-200 flex items-center justify-center p-6">
+                    <div className="text-center">
+                      <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Film size={32} className="text-red-500" />
                       </div>
-                      <input
-                        type="range"
-                        min="0"
-                        max={videoDuration}
-                        value={videoCurrentTime}
-                        onChange={handleVideoSeek}
-                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                      />
+                      <h3 className="text-xl font-bold text-red-600 mb-2 font-fredoka">Video Not Available</h3>
+                      <p className="text-red-700 font-quicksand mb-4">{videoError}</p>
+                      <p className="text-sm text-red-600">
+                        Please upload your video as: <code className="bg-red-100 px-2 py-1 rounded">public/music/james-arthur.mp4</code>
+                      </p>
                     </div>
+                  </div>
+                )}
+                
+                {/* Actual video player */}
+                {!videoError && !videoLoading && (
+                  <>
+                    <video
+                      ref={videoRef}
+                      className="w-full h-64 md:h-80 lg:h-96 rounded-2xl shadow-2xl bg-black object-cover"
+                      poster="/music/album-cover.jpg"
+                      onClick={toggleVideoPlay}
+                      controls={false}
+                    >
+                      <source src="/music/james-arthur.mp4" type="video/mp4" />
+                      <source src="/music/our-song.mp4" type="video/mp4" />
+                      <source src="/music/video.mp4" type="video/mp4" />
+                      Your browser does not support the video tag.
+                    </video>
                     
-                    {/* Video control buttons */}
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-4">
-                        <button
-                          onClick={toggleVideoPlay}
-                          className="w-12 h-12 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center text-hello-kitty-text hover:text-hello-kitty-primary shadow-lg"
-                        >
-                          {videoPlaying ? <Pause size={24} /> : <Play size={24} />}
-                        </button>
-                        
-                        {/* Video volume */}
-                        <div className="flex items-center gap-2">
-                          <Volume2 size={18} className="text-white" />
-                          <div className="w-24 relative">
-                            <div className="h-1.5 bg-white/30 rounded-full overflow-hidden">
-                              <div 
-                                className="h-full bg-gradient-to-r from-hello-kitty-primary to-pink-400"
-                                style={{ width: `${videoVolume * 100}%` }}
-                              />
-                            </div>
-                            <input
-                              type="range"
-                              min="0"
-                              max="1"
-                              step="0.01"
-                              value={videoVolume}
-                              onChange={handleVideoVolume}
-                              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                            />
-                          </div>
+                    {/* Video play overlay */}
+                    {!videoPlaying && (
+                      <div 
+                        className="absolute inset-0 flex items-center justify-center cursor-pointer bg-black/30 rounded-2xl"
+                        onClick={toggleVideoPlay}
+                      >
+                        <div className="w-20 h-20 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform">
+                          <Play size={40} className="text-hello-kitty-primary" />
                         </div>
                       </div>
+                    )}
+                  </>
+                )}
+                
+                {/* Video controls overlay - only show when video is available */}
+                {!videoError && !videoLoading && (
+                  <div className="absolute bottom-4 left-4 right-4">
+                    {/* Progress bar */}
+                    <div className="space-y-2">
+                      <div className="relative">
+                        <div className="h-2 bg-white/30 rounded-full overflow-hidden backdrop-blur-sm">
+                          <motion.div
+                            className="h-full bg-gradient-to-r from-hello-kitty-primary to-pink-400"
+                            initial={{ width: '0%' }}
+                            animate={{ width: `${(videoCurrentTime / videoDuration) * 100}%` }}
+                          />
+                        </div>
+                        <input
+                          type="range"
+                          min="0"
+                          max={videoDuration}
+                          value={videoCurrentTime}
+                          onChange={handleVideoSeek}
+                          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                        />
+                      </div>
                       
-                      <div className="text-white text-sm font-quicksand bg-black/30 px-3 py-1 rounded-full backdrop-blur-sm">
-                        {formatTime(videoCurrentTime)} / {formatTime(videoDuration)}
+                      {/* Video control buttons */}
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-4">
+                          <button
+                            onClick={toggleVideoPlay}
+                            className="w-12 h-12 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center text-hello-kitty-text hover:text-hello-kitty-primary shadow-lg"
+                          >
+                            {videoPlaying ? <Pause size={24} /> : <Play size={24} />}
+                          </button>
+                          
+                          {/* Video volume */}
+                          <div className="flex items-center gap-2">
+                            <Volume2 size={18} className="text-white" />
+                            <div className="w-24 relative">
+                              <div className="h-1.5 bg-white/30 rounded-full overflow-hidden">
+                                <div 
+                                  className="h-full bg-gradient-to-r from-hello-kitty-primary to-pink-400"
+                                  style={{ width: `${videoVolume * 100}%` }}
+                                />
+                              </div>
+                              <input
+                                type="range"
+                                min="0"
+                                max="1"
+                                step="0.01"
+                                value={videoVolume}
+                                onChange={handleVideoVolume}
+                                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div className="text-white text-sm font-quicksand bg-black/30 px-3 py-1 rounded-full backdrop-blur-sm">
+                          {formatTime(videoCurrentTime)} / {formatTime(videoDuration)}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
+                )}
               </div>
               
               {/* Video description */}
@@ -496,7 +556,7 @@ const SongSection = () => {
 
       {/* Hidden media elements */}
       <audio ref={audioRef} src="/music/our-song.mp3" className="hidden" />
-      <video ref={videoRef} src="/music/james-arthur.mp4" className="hidden" />
+      <video ref={videoRef} className="hidden" />
     </div>
   )
 }
