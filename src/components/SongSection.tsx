@@ -126,13 +126,9 @@ const SongSection = () => {
               {/* Album cover */}
               <div className="relative mx-auto max-w-xs">
                 <div 
-                  className="aspect-square rounded-2xl bg-cover bg-center shadow-2xl overflow-hidden"
-                  style={{ backgroundImage: 'url("/music/album-cover.jpg")' }}
+                  className="aspect-square rounded-2xl bg-gradient-to-br from-hello-kitty-primary to-pink-400 shadow-2xl overflow-hidden flex items-center justify-center"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <Music size={80} className="text-white/30" />
-                  </div>
+                  <Music size={80} className="text-white" />
                 </div>
                 
                 {/* Vinyl record effect */}
@@ -232,11 +228,10 @@ const SongSection = () => {
               </div>
               
               {/* Working Video Player */}
-              <div className="w-full rounded-2xl shadow-2xl bg-black overflow-hidden border-2 border-hello-kitty-border">
+              <div className="w-full rounded-2xl shadow-2xl bg-gradient-to-br from-hello-kitty-primary to-pink-400 overflow-hidden border-2 border-hello-kitty-border">
                 <video
                   className="w-full h-64 md:h-80 lg:h-96 object-contain"
                   controls
-                  poster="/music/album-cover.jpg"
                 >
                   <source src="/music/james-arthur.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
