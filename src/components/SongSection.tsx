@@ -1,36 +1,47 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { Play, Pause, SkipBack, SkipForward, Volume2, Heart, Music } from 'lucide-react'
+import { Play, Pause, SkipBack, SkipForward, Volume2, Heart, Music, Video } from 'lucide-react'
 
 const SongSection = () => {
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(180) // 3 minutes in seconds
   const [volume, setVolume] = useState(0.7)
+  const [isVideoMode, setIsVideoMode] = useState(false)
   const audioRef = useRef<HTMLAudioElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
 
-  // Handle real audio playback
+  // Get current media element (audio or video)
+  const getMediaElement = () => {
+    return isVideoMode ? videoRef.current : audioRef.current
+  }
+
+  // Handle real media playback
   useEffect(() => {
-    if (audioRef.current) {
+    const mediaElement = getMediaElement()
+    if (mediaElement) {
       if (isPlaying) {
-        audioRef.current.play().catch(error => {
-          console.error("Audio playback failed:", error)
+        mediaElement.play().catch(error => {
+          console.error("Playback failed:", error)
           setIsPlaying(false)
         })
       } else {
-        audioRef.current.pause()
+        mediaElement.pause()
       }
     }
-  }, [isPlaying])
+  }, [isPlaying, isVideoMode])
 
-  // Update current time as audio plays
+  // Update current time as media plays
   useEffect(() => {
     const audio = audioRef.current
-    if (!audio) return
+    const video = videoRef.current
+    const mediaElement = isVideoMode ? video : audio
+    
+    if (!mediaElement) return
 
     const updateTime = () => {
-      setCurrentTime(audio.currentTime)
-      setDuration(audio.duration || 180)
+      setCurrentTime(mediaElement.currentTime)
+      setDuration(mediaElement.duration || 180)
     }
 
     const handleEnded = () => {
@@ -39,46 +50,60 @@ const SongSection = () => {
     }
 
     const handleLoadedMetadata = () => {
-      setDuration(audio.duration || 180)
+      setDuration(mediaElement.duration || 180)
     }
 
-    audio.addEventListener('timeupdate', updateTime)
-    audio.addEventListener('ended', handleEnded)
-    audio.addEventListener('loadedmetadata', handleLoadedMetadata)
+    mediaElement.addEventListener('timeupdate', updateTime)
+    mediaElement.addEventListener('ended', handleEnded)
+    mediaElement.addEventListener('loadedmetadata', handleLoadedMetadata)
 
     return () => {
-      audio.removeEventListener('timeupdate', updateTime)
-      audio.removeEventListener('ended', handleEnded)
-      audio.removeEventListener('loadedmetadata', handleLoadedMetadata)
+      mediaElement.removeEventListener('timeupdate', updateTime)
+      mediaElement.removeEventListener('ended', handleEnded)
+      mediaElement.removeEventListener('loadedmetadata', handleLoadedMetadata)
     }
-  }, [])
+  }, [isVideoMode])
 
   const togglePlay = () => {
-    if (audioRef.current) {
+    const mediaElement = getMediaElement()
+    if (mediaElement) {
       if (isPlaying) {
-        audioRef.current.pause()
+        mediaElement.pause()
       } else {
-        audioRef.current.play().catch(error => {
-          console.error("Audio playback failed:", error)
+        mediaElement.play().catch(error => {
+          console.error("Playback failed:", error)
         })
       }
       setIsPlaying(!isPlaying)
     }
   }
 
+  const toggleMediaMode = () => {
+    if (isPlaying) {
+      const currentMedia = getMediaElement()
+      if (currentMedia) {
+        currentMedia.pause()
+      }
+      setIsPlaying(false)
+    }
+    setIsVideoMode(!isVideoMode)
+  }
+
   const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = parseInt(e.target.value)
     setCurrentTime(value)
-    if (audioRef.current) {
-      audioRef.current.currentTime = value
+    const mediaElement = getMediaElement()
+    if (mediaElement) {
+      mediaElement.currentTime = value
     }
   }
 
   const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = parseFloat(e.target.value)
     setVolume(value)
-    if (audioRef.current) {
-      audioRef.current.volume = value
+    const mediaElement = getMediaElement()
+    if (mediaElement) {
+      mediaElement.volume = value
     }
   }
 
@@ -163,35 +188,55 @@ const SongSection = () => {
               transition={{ delay: 0.3 }}
               className="space-y-8"
             >
-              {/* Album cover */}
+              {/* Media player area */}
               <div className="relative mx-auto max-w-xs">
                 <div className="relative">
-                  {/* Album cover */}
+                  {/* Media container - shows album cover or video */}
                   <div 
                     className="aspect-square rounded-2xl bg-cover bg-center shadow-2xl overflow-hidden"
-                    style={{ backgroundImage: 'url("/music/album-cover.jpg")' }}
+                    style={{ 
+                      backgroundImage: !isVideoMode ? 'url("/music/album-cover.jpg")' : 'none',
+                      backgroundColor: isVideoMode ? '#000' : 'transparent'
+                    }}
                   >
+                    {/* Video player (hidden when not in video mode) */}
+                    {isVideoMode && (
+                      <video
+                        ref={videoRef}
+                        className="w-full h-full object-cover"
+                        src="/music/our-song.mp4"
+                        poster="/music/album-cover.jpg"
+                        onClick={togglePlay}
+                      />
+                    )}
+                    
                     {/* Gradient overlay for text readability */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
                     
-                    {/* Fallback music icon */}
+                    {/* Fallback icon */}
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <Music size={80} className="text-white/30" />
+                      {isVideoMode ? (
+                        <Video size={80} className="text-white/30" />
+                      ) : (
+                        <Music size={80} className="text-white/30" />
+                      )}
                     </div>
                     
-                    {/* Album cover decorative elements */}
+                    {/* Decorative elements */}
                     <div className="absolute top-4 left-4 w-12 h-12 bg-white/20 rounded-full"></div>
                     <div className="absolute bottom-4 right-4 w-16 h-16 bg-white/20 rounded-full"></div>
                   </div>
                   
-                  {/* Vinyl record effect */}
-                  <motion.div
-                    animate={{ rotate: isPlaying ? 360 : 0 }}
-                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                    className="absolute inset-4 rounded-full border-8 border-white/30 pointer-events-none"
-                  ></motion.div>
+                  {/* Vinyl record effect (only for audio mode) */}
+                  {!isVideoMode && (
+                    <motion.div
+                      animate={{ rotate: isPlaying ? 360 : 0 }}
+                      transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                      className="absolute inset-4 rounded-full border-8 border-white/30 pointer-events-none"
+                    ></motion.div>
+                  )}
                   
-                  {/* Hello Kitty sticker on album */}
+                  {/* Hello Kitty sticker */}
                   <div className="absolute -top-4 -right-4">
                     <div className="w-16 h-16 bg-white border-2 border-hello-kitty-border rounded-full flex items-center justify-center shadow-lg">
                       <div className="w-12 h-12 rounded-full bg-white relative">
@@ -201,6 +246,14 @@ const SongSection = () => {
                       </div>
                     </div>
                   </div>
+                  
+                  {/* Media mode toggle button */}
+                  <button
+                    onClick={toggleMediaMode}
+                    className="absolute -bottom-4 -left-4 w-12 h-12 bg-gradient-to-r from-hello-kitty-primary to-pink-400 rounded-full flex items-center justify-center text-white shadow-lg hover:shadow-xl transform hover:scale-105 transition-all z-10"
+                  >
+                    {isVideoMode ? <Music size={24} /> : <Video size={24} />}
+                  </button>
                 </div>
                 
                 {/* Now playing text */}
@@ -212,7 +265,10 @@ const SongSection = () => {
                     Artist: Ephrem Tamiru
                   </p>
                   <p className="text-hello-kitty-text font-quicksand mt-2">
-                    Album: Beautiful Memories
+                    {isVideoMode ? 'Music Video' : 'Album: Beautiful Memories'}
+                  </p>
+                  <p className="text-sm text-hello-kitty-brown mt-1">
+                    {isVideoMode ? 'Click the video to play/pause' : 'Click the audio toggle to switch to video'}
                   </p>
                 </div>
               </div>
@@ -356,8 +412,9 @@ const SongSection = () => {
       <div className="absolute top-1/4 left-4 w-40 h-40 bg-gradient-to-br from-hello-kitty-primary/10 to-transparent rounded-full blur-3xl"></div>
       <div className="absolute bottom-1/4 right-4 w-40 h-40 bg-gradient-to-tl from-pink-300/10 to-transparent rounded-full blur-3xl"></div>
 
-      {/* Hidden audio element for reference */}
+      {/* Hidden media elements for reference */}
       <audio ref={audioRef} src="/music/our-song.mp3" className="hidden" />
+      <video ref={videoRef} src="/music/our-song.mp4" className="hidden" />
     </div>
   )
 }

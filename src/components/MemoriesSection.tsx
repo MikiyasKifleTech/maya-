@@ -332,20 +332,20 @@ const MemoriesSection = ({ onNext }: MemoriesSectionProps) => {
                     <div className="space-y-4">
                       <div className="bg-gradient-to-r from-pink-50 to-rose-50 p-4 rounded-xl border border-hello-kitty-border">
                         <h4 className="font-semibold text-hello-kitty-text mb-2 font-fredoka">
-                          💝 Memory Notes
+                          💝 Why I Love This Memory
                         </h4>
                         <ul className="text-hello-kitty-brown font-quicksand space-y-1">
                           <li className="flex items-center gap-2">
                             <div className="w-2 h-2 bg-hello-kitty-primary rounded-full"></div>
-                            <span>One of my favorite memories</span>
+                            <span>Your smile in this photo makes my heart happy</span>
                           </li>
                           <li className="flex items-center gap-2">
                             <div className="w-2 h-2 bg-hello-kitty-primary rounded-full"></div>
-                            <span>Makes me smile every time</span>
+                            <span>I can't help but smile every time I see this moment</span>
                           </li>
                           <li className="flex items-center gap-2">
                             <div className="w-2 h-2 bg-hello-kitty-primary rounded-full"></div>
-                            <span>Will cherish forever</span>
+                            <span>This memory will stay with me forever</span>
                           </li>
                         </ul>
                       </div>
