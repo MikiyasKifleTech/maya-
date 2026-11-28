@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Camera, Heart, X, Star, Calendar, MapPin, Smile, ChevronLeft, ChevronRight, Download } from 'lucide-react'
+import { Camera, Heart, X, Star, Smile, ChevronLeft, ChevronRight, Download } from 'lucide-react'
 import { samplePhotos, PhotoInfo } from '../utils/photoUtils'
 
 interface MemoriesSectionProps {
@@ -152,16 +152,6 @@ const MemoriesSection = ({ onNext }: MemoriesSectionProps) => {
                 <h3 className="text-xl font-bold text-hello-kitty-text mb-2 font-fredoka group-hover:text-hello-kitty-primary transition-colors duration-300">
                   {memory.title}
                 </h3>
-                <div className="flex items-center justify-between text-sm text-hello-kitty-brown">
-                  <div className="flex items-center gap-1.5 bg-hello-kitty-light/50 px-3 py-1 rounded-full">
-                    <Calendar size={14} className="text-hello-kitty-primary" />
-                    <span className="font-medium">{memory.date}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 bg-hello-kitty-light/50 px-3 py-1 rounded-full">
-                    <MapPin size={14} className="text-hello-kitty-primary" />
-                    <span className="font-medium">{memory.location}</span>
-                  </div>
-                </div>
               </div>
               
               {/* Bottom decorative tape */}
@@ -300,22 +290,7 @@ const MemoriesSection = ({ onNext }: MemoriesSectionProps) => {
                       {currentMemory.title}
                     </h2>
                     
-                    {/* Date and location badges */}
-                    <div className="flex flex-wrap gap-3 mb-6">
-                      <div className="flex items-center gap-2 bg-gradient-to-r from-hello-kitty-light to-white px-4 py-2 rounded-full border border-hello-kitty-border">
-                        <Calendar size={18} className="text-hello-kitty-primary" />
-                        <span className="text-hello-kitty-brown font-quicksand font-medium">
-                          {currentMemory.date}
-                        </span>
-                      </div>
-                      
-                      <div className="flex items-center gap-2 bg-gradient-to-r from-hello-kitty-light to-white px-4 py-2 rounded-full border border-hello-kitty-border">
-                        <MapPin size={18} className="text-hello-kitty-primary" />
-                        <span className="text-hello-kitty-brown font-quicksand font-medium">
-                          {currentMemory.location}
-                        </span>
-                      </div>
-                    </div>
+
                     
                     {/* Description */}
                     <div className="mb-8">
