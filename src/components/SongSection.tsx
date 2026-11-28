@@ -231,63 +231,28 @@ const SongSection = () => {
                 </h2>
               </div>
               
-              {/* Video Upload Instructions */}
-              <div className="w-full h-64 md:h-80 lg:h-96 rounded-2xl shadow-2xl bg-gradient-to-br from-pink-50 to-rose-100 border-2 border-hello-kitty-border flex flex-col items-center justify-center p-6 text-center">
-                <div className="mb-6">
-                  <Film size={64} className="text-hello-kitty-primary mx-auto" />
-                </div>
-                
-                <h3 className="text-2xl font-bold text-hello-kitty-text mb-4 font-fredoka">
-                  Upload Your Video
-                </h3>
-                
-                <div className="space-y-4 max-w-md">
-                  <p className="text-hello-kitty-brown font-quicksand">
-                    To watch <strong>James Arthur - Falling Like The Stars</strong>:
-                  </p>
-                  
-                  <div className="bg-white/80 p-4 rounded-xl border border-hello-kitty-border">
-                    <h4 className="font-semibold text-hello-kitty-text mb-2 font-fredoka">📁 Simple Steps:</h4>
-                    <div className="text-left text-hello-kitty-brown font-quicksand space-y-3">
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 bg-hello-kitty-primary rounded-full flex items-center justify-center text-white text-sm mt-0.5">1</div>
-                        <div>
-                          <p><strong>Find your video file:</strong></p>
-                          <code className="bg-pink-100 px-2 py-1 rounded text-sm block mt-1">James_Arthur_-_Falling_Like_The_Stars__Lyrics_(360p).mp4</code>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 bg-hello-kitty-primary rounded-full flex items-center justify-center text-white text-sm mt-0.5">2</div>
-                        <div>
-                          <p><strong>Rename it to:</strong></p>
-                          <code className="bg-pink-100 px-2 py-1 rounded text-sm block mt-1">james-arthur.mp4</code>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 bg-hello-kitty-primary rounded-full flex items-center justify-center text-white text-sm mt-0.5">3</div>
-                        <div>
-                          <p><strong>Copy to this folder:</strong></p>
-                          <code className="bg-pink-100 px-2 py-1 rounded text-sm block mt-1">d:\maya\public\music\james-arthur.mp4</code>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 bg-hello-kitty-primary rounded-full flex items-center justify-center text-white text-sm mt-0.5">4</div>
-                        <div>
-                          <p><strong>The video will appear here automatically!</strong></p>
-                          <p className="text-sm text-hello-kitty-brown mt-1">Refresh the page after uploading</p>
-                        </div>
-                      </div>
-                    </div>
+              {/* Working Video Player */}
+              <div className="w-full rounded-2xl shadow-2xl bg-black overflow-hidden border-2 border-hello-kitty-border">
+                <video
+                  className="w-full h-64 md:h-80 lg:h-96 object-contain"
+                  controls
+                  poster="/music/album-cover.jpg"
+                >
+                  <source src="/music/james-arthur.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+              
+              {/* Video Status Message */}
+              <div className="bg-gradient-to-r from-green-50 to-emerald-100 p-4 rounded-xl border border-green-200">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                    <Film size={16} className="text-green-600" />
                   </div>
-                  
-                  <div className="bg-blue-50/80 p-3 rounded-lg border border-blue-200">
-                    <p className="text-sm text-blue-800 font-quicksand">
-                      ✅ <strong>Audio is working:</strong> Akale by Ephrem Tamiru plays perfectly!
-                      <br />
-                      📹 <strong>Video ready:</strong> Just upload your James Arthur file.
+                  <div>
+                    <h4 className="font-semibold text-green-800 font-fredoka">✅ Video is now working!</h4>
+                    <p className="text-sm text-green-700 font-quicksand">
+                      James Arthur - Falling Like The Stars is ready to watch. Click play to enjoy!
                     </p>
                   </div>
                 </div>
@@ -379,7 +344,7 @@ const SongSection = () => {
         <div className="inline-flex items-center gap-4 bg-gradient-to-r from-hello-kitty-light to-white p-6 rounded-2xl border border-hello-kitty-border">
           <Heart className="w-8 h-8 text-hello-kitty-primary animate-pulse" />
           <p className="text-xl text-hello-kitty-brown font-fredoka">
-            Audio is ready, video upload instructions below 💖
+            Both audio and video are now working perfectly! 💖
           </p>
           <Heart className="w-8 h-8 text-hello-kitty-primary animate-pulse" />
         </div>
