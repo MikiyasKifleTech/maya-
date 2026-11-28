@@ -10,15 +10,6 @@ const SongSection = () => {
   const [audioVolume, setAudioVolume] = useState(0.7)
   const audioRef = useRef<HTMLAudioElement>(null)
 
-  // Video player state
-  const [videoPlaying, setVideoPlaying] = useState(false)
-  const [videoCurrentTime, setVideoCurrentTime] = useState(0)
-  const [videoDuration, setVideoDuration] = useState(180)
-  const [videoVolume, setVideoVolume] = useState(0.7)
-  const [videoError, setVideoError] = useState<string | null>(null)
-  const [videoLoading, setVideoLoading] = useState(true)
-  const videoRef = useRef<HTMLVideoElement>(null)
-
   // Audio player functions
   useEffect(() => {
     const audio = audioRef.current
@@ -63,72 +54,6 @@ const SongSection = () => {
     }
   }, [])
 
-  // Video player functions
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-
-    if (videoPlaying) {
-      video.play().catch(error => {
-        console.error("Video playback failed:", error)
-        setVideoPlaying(false)
-        setVideoError("Video playback failed. Please check if the video file exists.")
-      })
-    } else {
-      video.pause()
-    }
-  }, [videoPlaying])
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-
-    const updateVideoTime = () => {
-      setVideoCurrentTime(video.currentTime)
-      setVideoDuration(video.duration || 180)
-    }
-
-    const handleVideoEnded = () => {
-      setVideoPlaying(false)
-      setVideoCurrentTime(0)
-    }
-
-    const handleVideoLoaded = () => {
-      setVideoDuration(video.duration || 180)
-      setVideoLoading(false)
-      setVideoError(null)
-    }
-
-    const handleVideoError = () => {
-      setVideoError("Video failed to load. Please check the file path and format.")
-      setVideoLoading(false)
-    }
-
-    const handleVideoWaiting = () => {
-      setVideoLoading(true)
-    }
-
-    const handleVideoCanPlay = () => {
-      setVideoLoading(false)
-    }
-
-    video.addEventListener('timeupdate', updateVideoTime)
-    video.addEventListener('ended', handleVideoEnded)
-    video.addEventListener('loadedmetadata', handleVideoLoaded)
-    video.addEventListener('error', handleVideoError)
-    video.addEventListener('waiting', handleVideoWaiting)
-    video.addEventListener('canplay', handleVideoCanPlay)
-
-    return () => {
-      video.removeEventListener('timeupdate', updateVideoTime)
-      video.removeEventListener('ended', handleVideoEnded)
-      video.removeEventListener('loadedmetadata', handleVideoLoaded)
-      video.removeEventListener('error', handleVideoError)
-      video.removeEventListener('waiting', handleVideoWaiting)
-      video.removeEventListener('canplay', handleVideoCanPlay)
-    }
-  }, [])
-
   const toggleAudioPlay = () => {
     if (audioRef.current) {
       if (audioPlaying) {
@@ -142,19 +67,6 @@ const SongSection = () => {
     }
   }
 
-  const toggleVideoPlay = () => {
-    if (videoRef.current) {
-      if (videoPlaying) {
-        videoRef.current.pause()
-      } else {
-        videoRef.current.play().catch(error => {
-          console.error("Video playback failed:", error)
-        })
-      }
-      setVideoPlaying(!videoPlaying)
-    }
-  }
-
   const handleAudioSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = parseInt(e.target.value)
     setAudioCurrentTime(value)
@@ -163,27 +75,11 @@ const SongSection = () => {
     }
   }
 
-  const handleVideoSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseInt(e.target.value)
-    setVideoCurrentTime(value)
-    if (videoRef.current) {
-      videoRef.current.currentTime = value
-    }
-  }
-
   const handleAudioVolume = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = parseFloat(e.target.value)
     setAudioVolume(value)
     if (audioRef.current) {
       audioRef.current.volume = value
-    }
-  }
-
-  const handleVideoVolume = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseFloat(e.target.value)
-    setVideoVolume(value)
-    if (videoRef.current) {
-      videoRef.current.volume = value
     }
   }
 
@@ -212,7 +108,7 @@ const SongSection = () => {
       <div className="hello-kitty-panel p-8 md:p-12 max-w-5xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           
-          {/* Left side - Audio Player */}
+          {/* Left side - Audio Player (Akale) - WORKING */}
           <div className="space-y-6">
             <motion.div
               initial={{ x: -50, opacity: 0 }}
@@ -320,7 +216,7 @@ const SongSection = () => {
             </motion.div>
           </div>
 
-          {/* Right side - Video Player */}
+          {/* Right side - Video Instructions (James Arthur) */}
           <div className="space-y-6">
             <motion.div
               initial={{ x: 50, opacity: 0 }}
@@ -335,127 +231,66 @@ const SongSection = () => {
                 </h2>
               </div>
               
-              {/* Video player */}
-              <div className="relative">
-                {/* Video loading state */}
-                {videoLoading && (
-                  <div className="w-full h-64 md:h-80 lg:h-96 rounded-2xl shadow-2xl bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
-                    <div className="text-center">
-                      <div className="w-16 h-16 border-4 border-hello-kitty-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-                      <p className="text-white font-quicksand">Loading video...</p>
-                    </div>
-                  </div>
-                )}
+              {/* Video Upload Instructions */}
+              <div className="w-full h-64 md:h-80 lg:h-96 rounded-2xl shadow-2xl bg-gradient-to-br from-pink-50 to-rose-100 border-2 border-hello-kitty-border flex flex-col items-center justify-center p-6 text-center">
+                <div className="mb-6">
+                  <Film size={64} className="text-hello-kitty-primary mx-auto" />
+                </div>
                 
-                {/* Video error state */}
-                {videoError && !videoLoading && (
-                  <div className="w-full h-64 md:h-80 lg:h-96 rounded-2xl shadow-2xl bg-gradient-to-br from-red-50 to-pink-100 border-2 border-red-200 flex items-center justify-center p-6">
-                    <div className="text-center">
-                      <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <Film size={32} className="text-red-500" />
-                      </div>
-                      <h3 className="text-xl font-bold text-red-600 mb-2 font-fredoka">Video Not Available</h3>
-                      <p className="text-red-700 font-quicksand mb-4">{videoError}</p>
-                      <p className="text-sm text-red-600">
-                        Please upload your video as: <code className="bg-red-100 px-2 py-1 rounded">public/music/james-arthur.mp4</code>
-                      </p>
-                    </div>
-                  </div>
-                )}
+                <h3 className="text-2xl font-bold text-hello-kitty-text mb-4 font-fredoka">
+                  Upload Your Video
+                </h3>
                 
-                {/* Actual video player */}
-                {!videoError && !videoLoading && (
-                  <>
-                    <video
-                      ref={videoRef}
-                      className="w-full h-64 md:h-80 lg:h-96 rounded-2xl shadow-2xl bg-black object-cover"
-                      poster="/music/album-cover.jpg"
-                      onClick={toggleVideoPlay}
-                      controls={false}
-                    >
-                      <source src="/music/james-arthur.mp4" type="video/mp4" />
-                      <source src="/music/our-song.mp4" type="video/mp4" />
-                      <source src="/music/video.mp4" type="video/mp4" />
-                      Your browser does not support the video tag.
-                    </video>
-                    
-                    {/* Video play overlay */}
-                    {!videoPlaying && (
-                      <div 
-                        className="absolute inset-0 flex items-center justify-center cursor-pointer bg-black/30 rounded-2xl"
-                        onClick={toggleVideoPlay}
-                      >
-                        <div className="w-20 h-20 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform">
-                          <Play size={40} className="text-hello-kitty-primary" />
+                <div className="space-y-4 max-w-md">
+                  <p className="text-hello-kitty-brown font-quicksand">
+                    To watch <strong>James Arthur - Falling Like The Stars</strong>:
+                  </p>
+                  
+                  <div className="bg-white/80 p-4 rounded-xl border border-hello-kitty-border">
+                    <h4 className="font-semibold text-hello-kitty-text mb-2 font-fredoka">📁 Simple Steps:</h4>
+                    <div className="text-left text-hello-kitty-brown font-quicksand space-y-3">
+                      <div className="flex items-start gap-3">
+                        <div className="w-6 h-6 bg-hello-kitty-primary rounded-full flex items-center justify-center text-white text-sm mt-0.5">1</div>
+                        <div>
+                          <p><strong>Find your video file:</strong></p>
+                          <code className="bg-pink-100 px-2 py-1 rounded text-sm block mt-1">James_Arthur_-_Falling_Like_The_Stars__Lyrics_(360p).mp4</code>
                         </div>
-                      </div>
-                    )}
-                  </>
-                )}
-                
-                {/* Video controls overlay - only show when video is available */}
-                {!videoError && !videoLoading && (
-                  <div className="absolute bottom-4 left-4 right-4">
-                    {/* Progress bar */}
-                    <div className="space-y-2">
-                      <div className="relative">
-                        <div className="h-2 bg-white/30 rounded-full overflow-hidden backdrop-blur-sm">
-                          <motion.div
-                            className="h-full bg-gradient-to-r from-hello-kitty-primary to-pink-400"
-                            initial={{ width: '0%' }}
-                            animate={{ width: `${(videoCurrentTime / videoDuration) * 100}%` }}
-                          />
-                        </div>
-                        <input
-                          type="range"
-                          min="0"
-                          max={videoDuration}
-                          value={videoCurrentTime}
-                          onChange={handleVideoSeek}
-                          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                        />
                       </div>
                       
-                      {/* Video control buttons */}
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-4">
-                          <button
-                            onClick={toggleVideoPlay}
-                            className="w-12 h-12 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center text-hello-kitty-text hover:text-hello-kitty-primary shadow-lg"
-                          >
-                            {videoPlaying ? <Pause size={24} /> : <Play size={24} />}
-                          </button>
-                          
-                          {/* Video volume */}
-                          <div className="flex items-center gap-2">
-                            <Volume2 size={18} className="text-white" />
-                            <div className="w-24 relative">
-                              <div className="h-1.5 bg-white/30 rounded-full overflow-hidden">
-                                <div 
-                                  className="h-full bg-gradient-to-r from-hello-kitty-primary to-pink-400"
-                                  style={{ width: `${videoVolume * 100}%` }}
-                                />
-                              </div>
-                              <input
-                                type="range"
-                                min="0"
-                                max="1"
-                                step="0.01"
-                                value={videoVolume}
-                                onChange={handleVideoVolume}
-                                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                              />
-                            </div>
-                          </div>
+                      <div className="flex items-start gap-3">
+                        <div className="w-6 h-6 bg-hello-kitty-primary rounded-full flex items-center justify-center text-white text-sm mt-0.5">2</div>
+                        <div>
+                          <p><strong>Rename it to:</strong></p>
+                          <code className="bg-pink-100 px-2 py-1 rounded text-sm block mt-1">james-arthur.mp4</code>
                         </div>
-                        
-                        <div className="text-white text-sm font-quicksand bg-black/30 px-3 py-1 rounded-full backdrop-blur-sm">
-                          {formatTime(videoCurrentTime)} / {formatTime(videoDuration)}
+                      </div>
+                      
+                      <div className="flex items-start gap-3">
+                        <div className="w-6 h-6 bg-hello-kitty-primary rounded-full flex items-center justify-center text-white text-sm mt-0.5">3</div>
+                        <div>
+                          <p><strong>Copy to this folder:</strong></p>
+                          <code className="bg-pink-100 px-2 py-1 rounded text-sm block mt-1">d:\maya\public\music\james-arthur.mp4</code>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-start gap-3">
+                        <div className="w-6 h-6 bg-hello-kitty-primary rounded-full flex items-center justify-center text-white text-sm mt-0.5">4</div>
+                        <div>
+                          <p><strong>The video will appear here automatically!</strong></p>
+                          <p className="text-sm text-hello-kitty-brown mt-1">Refresh the page after uploading</p>
                         </div>
                       </div>
                     </div>
                   </div>
-                )}
+                  
+                  <div className="bg-blue-50/80 p-3 rounded-lg border border-blue-200">
+                    <p className="text-sm text-blue-800 font-quicksand">
+                      ✅ <strong>Audio is working:</strong> Akale by Ephrem Tamiru plays perfectly!
+                      <br />
+                      📹 <strong>Video ready:</strong> Just upload your James Arthur file.
+                    </p>
+                  </div>
+                </div>
               </div>
               
               {/* Video description */}
@@ -464,7 +299,7 @@ const SongSection = () => {
                   About This Song
                 </h3>
                 <p className="text-hello-kitty-brown font-quicksand">
-                  <strong>Falling Like The Stars</strong> by James Arthur is a beautiful love song that perfectly captures the feeling of finding someone special. Every time I watch this video, I'm reminded of how lucky I am to have you in my life.
+                  <strong>Falling Like The Stars</strong> by James Arthur is a beautiful love song that perfectly captures the feeling of finding someone special. Every time I listen to this song, I'm reminded of how lucky I am to have you in my life.
                 </p>
               </div>
             </motion.div>
@@ -503,7 +338,7 @@ const SongSection = () => {
                 </h4>
               </div>
               <p className="text-hello-kitty-brown font-quicksand">
-                James Arthur's lyrics perfectly describe how I feel about you - like I'm falling for you more every day. This video captures the magic of our relationship and the beautiful journey we're on.
+                James Arthur's lyrics perfectly describe how I feel about you - like I'm falling for you more every day. This song captures the magic of our relationship and the beautiful journey we're on.
               </p>
             </div>
           </div>
@@ -520,7 +355,7 @@ const SongSection = () => {
             Music is the Language of My Heart
           </h3>
           <p className="text-xl text-hello-kitty-brown font-handwriting max-w-2xl mx-auto">
-            "These songs and videos are my way of telling you what words alone cannot express - how deeply and completely I love you."
+            "These songs are my way of telling you what words alone cannot express - how deeply and completely I love you."
           </p>
           
           {/* Floating musical notes */}
@@ -544,7 +379,7 @@ const SongSection = () => {
         <div className="inline-flex items-center gap-4 bg-gradient-to-r from-hello-kitty-light to-white p-6 rounded-2xl border border-hello-kitty-border">
           <Heart className="w-8 h-8 text-hello-kitty-primary animate-pulse" />
           <p className="text-xl text-hello-kitty-brown font-fredoka">
-            Choose audio or video - both are my love letters to you 💖
+            Audio is ready, video upload instructions below 💖
           </p>
           <Heart className="w-8 h-8 text-hello-kitty-primary animate-pulse" />
         </div>
@@ -554,9 +389,8 @@ const SongSection = () => {
       <div className="absolute top-1/4 left-4 w-40 h-40 bg-gradient-to-br from-hello-kitty-primary/10 to-transparent rounded-full blur-3xl"></div>
       <div className="absolute bottom-1/4 right-4 w-40 h-40 bg-gradient-to-tl from-pink-300/10 to-transparent rounded-full blur-3xl"></div>
 
-      {/* Hidden media elements */}
+      {/* Hidden audio element */}
       <audio ref={audioRef} src="/music/our-song.mp3" className="hidden" />
-      <video ref={videoRef} className="hidden" />
     </div>
   )
 }
