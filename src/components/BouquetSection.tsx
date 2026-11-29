@@ -29,12 +29,12 @@ const BouquetSection = ({ onNext, onBack }: BouquetSectionProps) => {
         >
           <button
             onClick={onBack}
-            className="flex items-center gap-2 text-hello-kitty-brown hover:text-hello-kitty-primary transition-colors font-quicksand"
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-hello-kitty-light to-white border border-hello-kitty-border text-hello-kitty-brown hover:text-hello-kitty-primary hover:shadow-md transition-all duration-300 font-quicksand hover:scale-105"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M15 18l-6-6 6-6"/>
             </svg>
-            Back to Gifts
+            <span className="font-semibold">Back to Gifts</span>
           </button>
         </motion.div>
       )}
