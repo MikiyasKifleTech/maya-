@@ -76,7 +76,10 @@ function App() {
             exit={{ opacity: 0, y: -20 }}
             className="min-h-screen py-8 px-4"
           >
-            <SurpriseGifts onNext={() => handleNextSection('bouquet')} />
+            <SurpriseGifts 
+              onNext={() => handleNextSection('bouquet')} 
+              onBack={() => setCurrentSection('welcome')} 
+            />
           </motion.div>
         )}
 
@@ -88,7 +91,10 @@ function App() {
             exit={{ opacity: 0, y: -20 }}
             className="min-h-screen py-8 px-4"
           >
-            <BouquetSection onNext={() => handleNextSection('memories')} />
+            <BouquetSection 
+              onNext={() => handleNextSection('memories')} 
+              onBack={() => setCurrentSection('gifts')} 
+            />
           </motion.div>
         )}
 
@@ -100,7 +106,10 @@ function App() {
             exit={{ opacity: 0, y: -20 }}
             className="min-h-screen py-8 px-4"
           >
-            <MemoriesSection onNext={() => handleNextSection('song')} />
+            <MemoriesSection 
+              onNext={() => handleNextSection('song')} 
+              onBack={() => setCurrentSection('bouquet')} 
+            />
           </motion.div>
         )}
 
@@ -112,7 +121,7 @@ function App() {
             exit={{ opacity: 0, y: -20 }}
             className="min-h-screen py-8 px-4"
           >
-            <SongSection />
+            <SongSection onBack={() => setCurrentSection('memories')} />
           </motion.div>
         )}
       </AnimatePresence>

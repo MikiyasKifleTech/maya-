@@ -2,7 +2,11 @@ import { useState, useRef, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Play, Pause, SkipBack, SkipForward, Volume2, Heart, Music, Headphones, Film } from 'lucide-react'
 
-const SongSection = () => {
+interface SongSectionProps {
+  onBack?: () => void
+}
+
+const SongSection = ({ onBack }: SongSectionProps) => {
   // Audio player state
   const [audioPlaying, setAudioPlaying] = useState(false)
   const [audioCurrentTime, setAudioCurrentTime] = useState(0)
@@ -91,6 +95,25 @@ const SongSection = () => {
 
   return (
     <div className="max-w-6xl mx-auto">
+      {/* Back button - only show if onBack is provided */}
+      {onBack && (
+        <motion.div
+          initial={{ x: -50, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          className="mb-6"
+        >
+          <button
+            onClick={onBack}
+            className="flex items-center gap-2 text-hello-kitty-brown hover:text-hello-kitty-primary transition-colors font-quicksand"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+            Back to Memories
+          </button>
+        </motion.div>
+      )}
+
       {/* Header */}
       <motion.div
         initial={{ y: -20, opacity: 0 }}

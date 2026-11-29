@@ -5,9 +5,10 @@ import { samplePhotos, PhotoInfo } from '../utils/photoUtils'
 
 interface MemoriesSectionProps {
   onNext: () => void
+  onBack?: () => void
 }
 
-const MemoriesSection = ({ onNext }: MemoriesSectionProps) => {
+const MemoriesSection = ({ onNext, onBack }: MemoriesSectionProps) => {
   const [selectedPhoto, setSelectedPhoto] = useState<number | null>(null)
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState<number>(0)
 
@@ -34,6 +35,25 @@ const MemoriesSection = ({ onNext }: MemoriesSectionProps) => {
 
   return (
     <div className="max-w-6xl mx-auto">
+      {/* Back button - only show if onBack is provided */}
+      {onBack && (
+        <motion.div
+          initial={{ x: -50, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          className="mb-6"
+        >
+          <button
+            onClick={onBack}
+            className="flex items-center gap-2 text-hello-kitty-brown hover:text-hello-kitty-primary transition-colors font-quicksand"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+            Back to Bouquet
+          </button>
+        </motion.div>
+      )}
+
       {/* Header */}
       <motion.div
         initial={{ y: -20, opacity: 0 }}
