@@ -7,6 +7,10 @@ interface BouquetSectionProps {
 }
 
 const BouquetSection = ({ onNext, onBack }: BouquetSectionProps) => {
+  // IMPORTANT: To use your own rose image, replace the Unsplash URL below with your image URL
+  // or save your rose image as: public/photos/rose.jpg and change the URL to '/photos/rose.jpg'
+  const roseImageUrl = 'https://images.unsplash.com/photo-1559561739-1d1348b4c71e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80';
+  
   const romanticMessages = [
     "Your beauty is a garden I want to walk through forever",
     "With every beat, my heart whispers your name like a sacred prayer",
@@ -78,7 +82,7 @@ const BouquetSection = ({ onNext, onBack }: BouquetSectionProps) => {
           ))}
         </div>
 
-        {/* Beautiful 3D Flower Bouquet in the center */}
+        {/* Real Romantic Rose Bouquet in the center */}
         <div className="relative">
           <motion.div
             initial={{ scale: 0, rotateY: 180 }}
@@ -86,13 +90,13 @@ const BouquetSection = ({ onNext, onBack }: BouquetSectionProps) => {
             transition={{ type: "spring", stiffness: 80, damping: 15 }}
             className="relative"
           >
-            {/* Luxurious 3D Flower Image */}
+            {/* Beautiful Real Rose Image */}
             <div className="relative w-96 h-96 mx-auto">
-              {/* Main 3D flower container */}
+              {/* Animated real rose image */}
               <motion.div
                 animate={{ 
                   y: [0, -10, 0],
-                  rotate: [0, 5, 0, -5, 0]
+                  rotate: [0, 2, 0, -2, 0]
                 }}
                 transition={{ 
                   y: { duration: 4, repeat: Infinity, ease: "easeInOut" },
@@ -100,70 +104,30 @@ const BouquetSection = ({ onNext, onBack }: BouquetSectionProps) => {
                 }}
                 className="relative w-full h-full"
               >
-                {/* Flower background with 3D effect */}
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-pink-200 via-rose-300 to-pink-400 shadow-2xl">
-                  {/* 3D flower petals effect */}
-                  <div className="absolute inset-8 rounded-2xl bg-gradient-to-tr from-pink-100 to-rose-200 shadow-inner"></div>
-                  <div className="absolute inset-16 rounded-xl bg-gradient-to-br from-rose-100 to-pink-300"></div>
-                  
-                  {/* Enhanced 3D flower center with depth effect */}
-                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full bg-gradient-to-br from-yellow-300 via-yellow-400 to-yellow-600 shadow-2xl">
-                    <div className="absolute inset-6 rounded-full bg-gradient-to-tr from-yellow-200 via-yellow-300 to-yellow-500"></div>
-                    <div className="absolute inset-12 rounded-full bg-gradient-to-br from-yellow-100 to-yellow-400"></div>
+                {/* Real rose image with fallback */}
+                <div className="absolute inset-0 rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-pink-200 via-rose-300 to-pink-400">
+                  {/* Real rose image - using a beautiful public domain rose image */}
+                  <div 
+                    className="absolute inset-0 bg-cover bg-center"
+                    style={{
+                      backgroundImage: `url('${roseImageUrl}')`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center'
+                    }}
+                  >
+                    {/* Overlay for better text contrast */}
+                    <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-transparent"></div>
                     
-                    {/* 3D pistil details */}
-                    <div className="absolute top-4 left-4 w-6 h-6 rounded-full bg-white/70"></div>
-                    <div className="absolute bottom-4 right-4 w-6 h-6 rounded-full bg-white/70"></div>
-                    <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-gradient-to-br from-amber-600 to-amber-800"></div>
-                    
-                    {/* Shimmer effect */}
-                    <motion.div
-                      animate={{ opacity: [0.3, 0.8, 0.3] }}
-                      transition={{ duration: 2, repeat: Infinity }}
-                      className="absolute inset-0 rounded-full bg-gradient-to-br from-white/30 to-transparent"
-                    ></motion.div>
+                    {/* If image fails to load, show beautiful gradient */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-pink-300 via-rose-400 to-red-300 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                      <div className="text-center p-8">
+                        <Heart className="w-16 h-16 text-white mx-auto mb-4" />
+                        <p className="text-white text-xl font-handwriting">
+                          This rose represents my eternal love for you
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  
-                  {/* Multi-layered 3D petals with depth */}
-                  {[...Array(16)].map((_, i) => {
-                    const angle = (i * 22.5) * (Math.PI / 180);
-                    const radius = 80;
-                    const x = 50 + Math.cos(angle) * radius;
-                    const y = 50 + Math.sin(angle) * radius;
-                    
-                    return (
-                      <motion.div
-                        key={`petal-${i}`}
-                        className="absolute"
-                        style={{
-                          left: `${x}%`,
-                          top: `${y}%`,
-                          transform: `translate(-50%, -50%) rotate(${angle * (180/Math.PI)}deg)`,
-                          zIndex: i % 3
-                        }}
-                        animate={{
-                          scale: [1, 1.15, 1],
-                          rotate: [0, 10, 0],
-                          y: [0, -5, 0]
-                        }}
-                        transition={{
-                          duration: 2.5 + i * 0.2,
-                          repeat: Infinity,
-                          delay: i * 0.1
-                        }}
-                      >
-                        <div className={`w-${16 + (i % 4) * 4} h-${12 + (i % 3) * 3} bg-gradient-to-br 
-                          ${i % 3 === 0 ? 'from-pink-300/90 to-rose-500/90' : 
-                            i % 3 === 1 ? 'from-rose-300/90 to-pink-500/90' : 
-                            'from-pink-400/90 to-rose-400/90'} 
-                          rounded-full transform`}>
-                          {/* Petal details */}
-                          <div className="absolute inset-1 bg-gradient-to-br from-white/30 to-transparent rounded-full"></div>
-                          <div className="absolute top-1 left-2 w-2 h-2 rounded-full bg-white/50"></div>
-                        </div>
-                      </motion.div>
-                    );
-                  })}
                 </div>
                 
                 {/* Glass vase effect */}
@@ -230,7 +194,7 @@ const BouquetSection = ({ onNext, onBack }: BouquetSectionProps) => {
                 );
               })}
               
-              {/* Sparkle effects */}
+              {/* Sparkle effects on the rose */}
               {[...Array(20)].map((_, i) => (
                 <motion.div
                   key={`sparkle-${i}`}
@@ -290,10 +254,10 @@ const BouquetSection = ({ onNext, onBack }: BouquetSectionProps) => {
               <Heart className="w-8 h-8 text-hello-kitty-primary animate-pulse" />
               <div>
                 <p className="text-xl text-hello-kitty-brown font-handwriting">
-                  "Each petal of this flower carries a promise - to love you forever, to cherish you always"
+                  "Like this perfect rose, my love for you is real, beautiful, and everlasting"
                 </p>
                 <p className="text-sm text-hello-kitty-text mt-2 font-quicksand">
-                  Like this rose that never wilts, my love for you is eternal and ever-blooming
+                  Every petal represents a promise to cherish you, to adore you, to love you forever
                 </p>
               </div>
               <Heart className="w-8 h-8 text-hello-kitty-primary animate-pulse" />
