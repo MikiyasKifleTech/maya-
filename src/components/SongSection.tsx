@@ -98,10 +98,10 @@ const SongSection = () => {
         className="text-center mb-12"
       >
         <h1 className="text-4xl md:text-5xl font-bold text-hello-kitty-text mb-4 font-fredoka uppercase">
-          MUSIC & VIDEOS FOR YOU
+          MY HEART'S MELODY FOR YOU
         </h1>
         <p className="text-xl text-hello-kitty-brown font-quicksand">
-          Choose what you want to listen or watch
+          Songs that speak the love my words cannot express
         </p>
       </motion.div>
 
@@ -119,7 +119,7 @@ const SongSection = () => {
               <div className="flex items-center gap-3 mb-6">
                 <Headphones className="w-8 h-8 text-hello-kitty-primary" />
                 <h2 className="text-2xl font-bold text-hello-kitty-text font-fredoka">
-                  Listen: Akale by Ephrem Tamiru
+                  Your Favorite Song: Akale
                 </h2>
               </div>
               
@@ -223,7 +223,7 @@ const SongSection = () => {
               <div className="flex items-center gap-3 mb-6">
                 <Film className="w-8 h-8 text-hello-kitty-primary" />
                 <h2 className="text-2xl font-bold text-hello-kitty-text font-fredoka">
-                  Watch: James Arthur - Falling Like The Stars
+                  My Promise to You: Falling Like The Stars
                 </h2>
               </div>
               
@@ -238,16 +238,16 @@ const SongSection = () => {
                 </video>
               </div>
               
-              {/* Video Status Message */}
-              <div className="bg-gradient-to-r from-green-50 to-emerald-100 p-4 rounded-xl border border-green-200">
+              {/* Romantic Message */}
+              <div className="bg-gradient-to-r from-pink-50 to-rose-100 p-4 rounded-xl border border-pink-200">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                    <Film size={16} className="text-green-600" />
+                  <div className="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center">
+                    <Heart size={16} className="text-hello-kitty-primary" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-green-800 font-fredoka">✅ Video is now working!</h4>
-                    <p className="text-sm text-green-700 font-quicksand">
-                      James Arthur - Falling Like The Stars is ready to watch. Click play to enjoy!
+                    <h4 className="font-semibold text-hello-kitty-text font-fredoka">My Heart's Promise</h4>
+                    <p className="text-sm text-hello-kitty-brown font-quicksand">
+                      Every frame of this video represents a moment I want to share with you. Press play to hear my heart's vow.
                     </p>
                   </div>
                 </div>
@@ -259,7 +259,7 @@ const SongSection = () => {
                   About This Song
                 </h3>
                 <p className="text-hello-kitty-brown font-quicksand">
-                  <strong>Falling Like The Stars</strong> by James Arthur is a beautiful love song that perfectly captures the feeling of finding someone special. Every time I listen to this song, I'm reminded of how lucky I am to have you in my life.
+                  I chose this song because every lyric echoes my heart's truth - that I will love you more with each passing day, just like stars keep falling from the sky. This song is my promise to always cherish you, to hold you close when you need me, and to build a life with you where every moment feels magical.
                 </p>
               </div>
             </motion.div>
@@ -274,7 +274,7 @@ const SongSection = () => {
           className="mt-12 pt-8 border-t border-hello-kitty-border"
         >
           <h3 className="text-2xl font-bold text-hello-kitty-text mb-6 font-fredoka text-center">
-            Why These Songs Mean Everything
+            Why These Songs Hold My Heart
           </h3>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -282,11 +282,11 @@ const SongSection = () => {
               <div className="flex items-center gap-3 mb-4">
                 <Heart className="w-6 h-6 text-hello-kitty-primary" />
                 <h4 className="text-xl font-semibold text-hello-kitty-text font-fredoka">
-                  Akale - Our Ethiopian Love
+                  Akale - The Song That Speaks My Heart
                 </h4>
               </div>
               <p className="text-hello-kitty-brown font-quicksand">
-                This song represents our cultural connection and the beautiful Ethiopian love story we're writing together. Every note reminds me of your smile and the way you make me feel at home.
+                I chose this song because it's your favorite - the one that makes you smile and reminds you of home. When I listen to Akale, I hear the melody of your laughter, the rhythm of your heartbeat next to mine, and the harmony of our souls connecting across time and space. This song is my way of saying: "I see you, I understand you, and I love every part of who you are."
               </p>
             </div>
             
@@ -294,11 +294,11 @@ const SongSection = () => {
               <div className="flex items-center gap-3 mb-4">
                 <Heart className="w-6 h-6 text-hello-kitty-primary" />
                 <h4 className="text-xl font-semibold text-hello-kitty-text font-fredoka">
-                  Falling Like The Stars - Universal Love
+                  Falling Like The Stars - My Eternal Promise
                 </h4>
               </div>
               <p className="text-hello-kitty-brown font-quicksand">
-                James Arthur's lyrics perfectly describe how I feel about you - like I'm falling for you more every day. This song captures the magic of our relationship and the beautiful journey we're on.
+                I chose this song because it captures exactly how my love for you grows every single day - boundless, infinite, and unstoppable. Just like stars keep falling from the heavens, my love for you keeps growing deeper. This is my vow: to love you more today than yesterday, and even more tomorrow than today. You are my universe, and I will spend forever falling in love with you.
               </p>
             </div>
           </div>
@@ -334,12 +334,12 @@ const SongSection = () => {
         </motion.div>
       </div>
 
-      {/* Final decorative elements */}
+      {/* Final romantic message */}
       <div className="mt-16 text-center">
         <div className="inline-flex items-center gap-4 bg-gradient-to-r from-hello-kitty-light to-white p-6 rounded-2xl border border-hello-kitty-border">
           <Heart className="w-8 h-8 text-hello-kitty-primary animate-pulse" />
           <p className="text-xl text-hello-kitty-brown font-fredoka">
-            Both audio and video are now working perfectly! 💖
+            My love for you is eternal - today, tomorrow, and forever 💖
           </p>
           <Heart className="w-8 h-8 text-hello-kitty-primary animate-pulse" />
         </div>
